@@ -144,7 +144,7 @@ phenotype.arm <- c(rep(1, 6), rep(0, 10), rep(1, 8), rep(0, 66), rep(1, 75), rep
     * Choose a reference genotype, say, `CC`
     * Compute the odds ratio for the other genotypes:
         - $OR_{TT} = \frac{\text{odds of disease in an individual with TT genotype}}{\text{odds of disease in an individual with CC genotype}}$
-        - $OR_{CT} = \frac{\text{odds of disease in an individual with CT genotype}}{\text{o    dds of disease in an individual with CC genotype}}$
+        - $OR_{CT} = \frac{\text{odds of disease in an individual with CT genotype}}{\text{odds of disease in an individual with CC genotype}}$
     * $OR=1$ implies no association.
     * $OR<1$ or $OR>1$ implies existence of association.
 
@@ -157,7 +157,7 @@ $$
 \log(\frac{\pi_i}{1-\pi_i} \big| G_i) = \beta_0 + \beta_{CT} \text{I}(G_i=CT) + 
 \beta_{TT} \text{I}(G_i=TT)
 $$
-where $I(\dot)$ is the indicator function.
+where $I(\cdot)$ is the indicator function.
 - The coefficient estimates for $\hat{\beta_{CT}}$ and $\hat{\beta_{TT}}$ can 
 be used to calculate odds ratios by exponentiating the esimates:
 $$
