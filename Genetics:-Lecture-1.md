@@ -105,7 +105,7 @@ $$
 
 - Armitage-trend test statistic:
 $$
-A_r = \frac{{\hat{\beta}}_1^2}{\text{VAR}({\hat{\beta}}_1)} = Nr_{xy}^2
+A_r = \frac{\hat{\beta_1}^2}{\text{VAR}(\hat{\beta_1})} = Nr_{xy}^2
 $$
 where $r_{xy}$ is the correlation between genotype variable $Y$ and 
 phenotype variable $X$.
@@ -158,12 +158,12 @@ $$
 \beta_{TT} \text{I}(G_i=TT)
 $$
 where $I(\dot)$ is the indicator function.
-- The coefficient estimates for ${\hat{\beta}}_{CT}$ and ${\hat{\beta}}_{TT}$ can 
+- The coefficient estimates for $\hat{\beta_{CT}}$ and $\hat{\beta_{TT}}$ can 
 be used to calculate odds ratios by exponentiating the esimates:
 $$
 \begin{align}
-OR_{CT} = \exp({\hat{\beta}}_{CT})\\
-OR_{TT} = \exp({\hat{\beta}}_{TT})
+OR_{CT} = \exp(\hat{\beta_{CT}})\\
+OR_{TT} = \exp(\hat{\beta_{TT}})
 \end{align}
 $$
 - The 95\%CI can be computed as:
