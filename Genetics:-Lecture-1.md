@@ -105,7 +105,7 @@ $$
 
 - Armitage-trend test statistic:
 $$
-A_r = \frac{\hat{\beta}_1^2}{\text{VAR}(\hat{\beta}_1)} = Nr_{xy}^2
+A_r = \frac{\hat{\beta}^2}{\text{VAR}(\hat{\beta})} = Nr_{xy}^2
 $$
 where $r_{xy}$ is the correlation between genotype variable $Y$ and 
 phenotype variable $X$.
