@@ -65,7 +65,7 @@ and "1"
 $X$ can be conducted.
 - Under the null hypothesis, $X$ will have a hypergeometric distribution:
 $$
-P(X=x) = \frac{\binomial{35}{x} \binomial{13}{24-x}}{\binomial{48}{24}}
+P(X=x) = \frac{\binom{35}{x} \binom{13}{24-x}}{\binom{48}{24}}
 $$
 - In R, `dhyper(x, 35, 13, 24)` can compute the p-value.
 
