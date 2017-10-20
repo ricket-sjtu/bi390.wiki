@@ -88,8 +88,8 @@ $$
 - Let
 $$
 X_i = \begin{cases}
-1, \text{if individual } i { is a case}\\
-0, \text{if individual } i { is a control}
+1, \text{if individual } i \text{ is a case}\\
+0, \text{if individual } i \text{ is a control}
 \end{cases}
 $$
 - A simple linear regression model:
