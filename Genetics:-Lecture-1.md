@@ -80,18 +80,18 @@ individuals
 - Let
 
 $$
-Y_i = \left[ \begin{array}{ll}
-2, & \mbox{if individual } i \mbox{ has homozygous (0,0)}\\
-1, & \mbox{if individual } i \mbox{ has heterozygous (0,1)}\\
-0, & \mbox{if individual } i \mbox{ has homozygous (1,1)}
-\end{array}\right.
+Y_i = \begin{cases}
+2, \mbox{if individual } i \mbox{ has homozygous (0,0)}\\\\
+1, \mbox{if individual } i \mbox{ has heterozygous (0,1)}\\\\
+0, \mbox{if individual } i \mbox{ has homozygous (1,1)}
+\end{cases}
 $$
 
 - Let
 
 $$
 X_i = \begin{cases}
-1, \text{if individual } i \text{ is a case}\\
+1, \text{if individual } i \text{ is a case}\\\\
 0, \text{if individual } i \text{ is a control}
 \end{cases}
 $$
