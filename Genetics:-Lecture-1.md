@@ -77,15 +77,15 @@ $$
 - The Armitage-trend test is the most common genotypic test for unrelated 
 individuals
 - Consider a single marker with two alleles, say "0" and "1"
-- Let $Y_i = \begin{cases}{ll}
-2, & \text{if individual } i \text{ has homozygous (0,0)}\\
-1, & \text{if individual } i \text{ has heterozygous (0,1)}\\
-0, & \text{if individual } i \text{ has homozygous (1,1)}
+- Let $Y_i = \begin{cases}
+2, \text{if individual } i \text{ has homozygous (0,0)}\\
+1, \text{if individual } i \text{ has heterozygous (0,1)}\\
+0, \text{if individual } i \text{ has homozygous (1,1)}
 \end{cases}
 $
-- Let $X_i = \begin{cases}{ll}
-1, & \text{if individual } i { is a case}\\
-0, & \text{if individual } i { is a control}
+- Let $X_i = \begin{cases}
+1, \text{if individual } i { is a case}\\
+0, \text{if individual } i { is a control}
 \end{cases}$
 - A simple linear regression model:
 $$
