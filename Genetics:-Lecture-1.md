@@ -78,6 +78,7 @@ $$
 individuals
 - Consider a single marker with two alleles, say "0" and "1"
 - Let
+
 $$
 Y_i = \begin{cases}
 2, \mbox{if individual } i \mbox{ has homozygous (0,0)}\\
@@ -85,18 +86,23 @@ Y_i = \begin{cases}
 0, \mbox{if individual } i \mbox{ has homozygous (1,1)}
 \end{cases}
 $$
+
 - Let
+
 $$
 X_i = \begin{cases}
 1, \text{if individual } i \text{ is a case}\\
 0, \text{if individual } i \text{ is a control}
 \end{cases}
 $$
+
 - A simple linear regression model:
 $$
 Y = \beta_0 + \beta_1 X + \epsilon
 $$
+
 - $H_0: \beta_1 = 0$ vs. $H_a: \beta_1 \neq 0$
+
 - Armitage-trend test statistic:
 $$
 A_r = \frac{\hat{\beta}_1^2}{\text{VAR}(\hat{\beta}_1)} = Nr_{xy}^2
