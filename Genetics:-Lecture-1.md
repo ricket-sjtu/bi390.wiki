@@ -80,9 +80,9 @@ individuals
 - Let
 $$
 Y_i = \begin{cases}
-2, \text{if individual } i \text{ has homozygous (0,0)}\\
-1, \text{if individual } i \text{ has heterozygous (0,1)}\\
-0, \text{if individual } i \text{ has homozygous (1,1)}
+2, \mbox{if individual } i \mbox{ has homozygous (0,0)}\\
+1, \mbox{if individual } i \mbox{ has heterozygous (0,1)}\\
+0, \mbox{if individual } i \mbox{ has homozygous (1,1)}
 \end{cases}
 $$
 - Let
@@ -99,7 +99,7 @@ $$
 - $H_0: \beta_1 = 0$ vs. $H_a: \beta_1 \neq 0$
 - Armitage-trend test statistic:
 $$
-A_r = \frac{]hat{\beta}_1^2}{\text{VAR}(\hat{\beta}_1)} = Nr_{xy}^2
+A_r = \frac{\hat{\beta}_1^2}{\text{VAR}(\hat{\beta}_1)} = Nr_{xy}^2
 $$
 where $r_{xy}$ is the correlation between genotype variable $Y$ and 
 phenotype variable $X$.
