@@ -80,11 +80,11 @@ individuals
 - Let
 
 $$
-Y_i = \begin{cases}
-2, \mbox{if individual } i \mbox{ has homozygous (0,0)}\\
-1, \mbox{if individual } i \mbox{ has heterozygous (0,1)}\\
-0, \mbox{if individual } i \mbox{ has homozygous (1,1)}
-\end{cases}
+Y_i = \left\{ \begin{aligned}
+2, & \mbox{if individual } i \mbox{ has homozygous (0,0)}\\
+1, & \mbox{if individual } i \mbox{ has heterozygous (0,1)}\\
+0, & \mbox{if individual } i \mbox{ has homozygous (1,1)}
+\end{aligned}\right.
 $$
 
 - Let
