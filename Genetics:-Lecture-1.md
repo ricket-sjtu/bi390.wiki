@@ -38,22 +38,26 @@ and "1"
 - Leber Hereditary Optic Neuropathy (LHON) disease
 - Marker rs6767450
 - Genotype-level contingency table:
+
 | Genotype | CC | CT | TT |
 | --- | --- | --- | --- |
 | Cases | 6 | 8 | 75 |
 | Controls | 10 | 66 | 163 |
 
 - Allele-level contingency table:
+
 | Allele | Cases | Control |
 | --- | --- | --- |
 | T | 158 | 392 |
 | C | 20 | 86 |
+
 - $\chi^2 = 4.369$
 - $\text{p-value} = .037$
 
 ### Allelic association with Fisher's exact test: An example
 - Contingency tables with cells less than 5 observations
 - Consider the table below:
+
 | Alleles | Cases | Controls | Total |
 | --- | --- | --- | --- |
 | T | 21 | 14 | 35 |
@@ -103,10 +107,12 @@ hold.
 
 # The Armitage-trend test: An example
 - Here is the contingency table:
+
 | Genotype | CC | CT | TT |
 | --- | --- | --- | --- |
 | Cases | 6 | 8 | 75 |
 | Controls | 10 | 66 | 163 | 
+
 - Compute the Armitage-trend test statistic:
 $$
 A_r = Nr_{xy}^2
@@ -157,10 +163,12 @@ $$
 # Odds ratios based on allele counting
 - Allelic odds ratios essentially assumes an additive model
 - Genotype `TT` has twice the risk (or protection) of heterozygous genotype `CT`
+
 | Alleles | Cases | Controls |
 | --- | --- | --- |
 | T | $n_A$ | $n_B$ |
 | C | $n_C$ | $n_D$ |
+
 - Then odds ratio for allele `T` can be computed:
 $$
 \begin{array}{lcl}
