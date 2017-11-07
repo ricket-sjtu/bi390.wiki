@@ -123,3 +123,11 @@ generates
 ```
 plink --bfile Transferrin --pheno Tr.pheno --maf .05 --geno .01 --hwe .001 --assoc --out Trans_GWAS_add
 ```
+- GWAS on a subset of SNPs:
+```
+plink --bfile Transferrin --pheno Tr.pheno --extract SNP_List.txt --assoc --out Trans_GWAS_add_subset
+```
+- LD of the subset of SNPs
+```
+plink --bfile Transferrin --extract SNP_List.txt --r2 --out Trans_LD_subset
+```
