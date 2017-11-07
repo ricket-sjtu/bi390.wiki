@@ -113,10 +113,10 @@ phenotype variable $X$.
 of the Armitage-trend test is the sum of squared deviations of $Y$ from 
 the fitted value of $Y$ for intercept-only model.
 - Under $H_0$, $A_r \sim \chi^2(df=1)$
-- The Armitage-trend test can be shown to be valid when HWE does not 
+- The Cochrane-Armitage trend test can be shown to be valid when HWE does not 
 hold.
 
-# The Armitage-trend test: An example
+# The Cochrane-Armitage trend test: An example
 - Here is the contingency table:
 
 | Genotype | CC | CT | TT |
