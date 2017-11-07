@@ -105,3 +105,19 @@ N = \frac{h_s^2}{1-h_s^2}\left(z_{1-\alpha/2} + z_{1-\beta} \right)^2
 $$
 where $\alpha$ is the type-I error, while $\beta$ is the type-II error. Thus $1-\beta$ is the power we want to achieve.
 - [Genetic power calculator](https://pngu.mgh.harvard.edu/~purcell/gpc)
+
+
+## LD-mapping of the QTL
+- Generally the true QTL is not genotyped in a GWAS study.
+- However, we can exploit the linkage disequilibrium around the ancestral mutation.
+- Let $r^2$ is the __LD correlation between true QTL and the genotyped SNP__.
+- Therefore the proportion of the phenotypic variation explained by the SNP is approximately $r^2 h_s^2$
+- Required sample size for detection:
+$$
+N \approx \frac{r^2 h_s^2}{1-r^2 h_s^2}\left(z_{1-\alpha/2} + z_{1-\beta} \right)^2
+$$
+- __Power of LD mapping__ depends on:
+  * Experimental samples size $N$
+  * Linkage disequilibrium correlation between true QTL and the SNP $r^2$
+  * Variance explained by the causal variants $h_s^2$
+  * Significance level $\alpha$
