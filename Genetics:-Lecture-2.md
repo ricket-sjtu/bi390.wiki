@@ -59,3 +59,16 @@ $$
 $$
 y = \beta_0 + \beta_{Aa} \times I(G == "Aa") + \beta_{aa} \times I(G == "aa") 
 $$
+
+
+## Additive genetic model
+$$
+Y = \beta_0 + \beta_1 X + \epsilon
+$$
+- $X$: Number of copies of alternative allele $a$
+- Nice to interpret
+- Coefficient of determination $R^2$ can be interpreted as __SNP heritability__.
+- __Statistical testing__:
+  * $H_0: \beta_1 = 0$ vs. $H_1: \beta_1 \neq 0$
+  * $T = \frac{\hat{\beta_1}}{\sqrt{var(\beta_1)}} \sim t_{N-2} \approx N(0,1)$ for large $N$.
+  * $T^2 = \frac{\hat{\beta_1}^2}{var(\beta_1)} \sim F_{1,N-2} \approx \chisq^2_1$ for large $N$.
