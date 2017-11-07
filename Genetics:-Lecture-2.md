@@ -45,5 +45,5 @@ $$
 - Linear regression with genetic markers as the predictors and including other covariates
 - Additive model:
 $$
-y = \beta_0 + \beta \times #\textrm{minor_alleles}
+y = \beta_0 + \beta \times \\#\textrm{minor_alleles}
 $$
