@@ -21,4 +21,63 @@ ___
 4. Reproducibility issue: Non-strict thresholds may result in many false positives.
 5. The underlying biological mechanism is our interest, but, how to go from SNPs to functions?
 
-## 
+## Multi-SNPs Approach
+- a.k.a multi-locus testing, gene-based analysis, pathway analysis
+- IDEA: form multiple SNPs as a SNPs set:
+  * within a gene
+  * within a pathway
+  * within the evolutionarily conserved regions
+  * within a moving window
+  * any selected SNPs based on some criteria
+
+## Pros of Gene or pathway based approaches
+- Reduced multiple testing burdens
+  * From millions of SNPs to hundreds of genes, to tens of pathways
+- Captured multiple SNPs effects:
+  * Aggregate multiple modest effects
+  * Elucidate the effect of untyped SNPs
+  * Possibly captured complex interactions
+- Formed a biologically meaningful unit
+
+## Pathway and Gene Sets Analysis
+- Most biological functions are the concerted action of multiple genes, forming signaling pathways or functional modules.
+- Relies on our prior knowledge of the genes, belonging to which genes, which pathways, or which functional groups
+- Numerous annotation databases
+  * KEGG Pathway
+  * Gene ontology (GO) Consortium
+  * MetaCore
+  * Ingenuity
+  * etc.
+
+## GO Taxonomy
+- 3 principal ontologies
+  * Biological processes (BP)
+  * Molecular function (MF)
+  * Cellular components (CC)
+- Directed acyclic graph (DAG)
+- Hierarchical structure from broad terms to narrow terms
+- Each term is associated with multiple genes.
+- Filtering should be done to reduce the junk in the data.
+
+## KEGG Pathway
+- A cleaner network of gene pathway than GO.
+- Much smaller.
+- Metabolic pathway + disease pathway + other traits related pathways
+
+
+## Question:
+- A bunch of SNPs is inside a gene pathway.
+- But how do we test whether the pathway is associated with a given disease/trait?
+
+
+## Statistical approaches for gene/pathway level testing?
+- Gene-level testing
+  * Minimum p-value testing (__minP__)
+  * Combinatorial p-value testing
+  * Averaging/Collapsing tests
+  * Variance component (VC) tests
+- Pathway-level testing
+  * Over-representation analysis (ORA)
+  * Gene set enrichment analysis (GSEA)
+  * minP, collapsing, Combined p-value, VC-tests
+  * Graph theory methods
