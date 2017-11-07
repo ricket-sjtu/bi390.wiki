@@ -26,4 +26,24 @@ ___
 - Since $Cov(A, D) = 0$, thus $Var(G) = Var(A) + Var(D)$:
   * $\sigma_G^2 = \sigma_A^2 + \sigma_D^2$
   * $\sigma_A^2$: additive genetic variance
-  * $\sigma_D^2$: dominance genetic variance 
+  * $\sigma_D^2$: dominance genetic variance
+
+## Heritability
+- $Y = G + E = A + D + E$
+- __Narrow-sense heritability__:
+$$
+h^2 = \frac{\sigma_A^2}{\sigma_Y^2}
+$$
+- The proportion of the total phenotypic variation due to additive effects.
+- __Broad-sense heritability__:
+$$
+H^2 = \frac{\sigma_G^2}{\sigma_Y^2}
+$$
+
+
+## QTL mapping
+- Linear regression with genetic markers as the predictors and including other covariates
+- Additive model:
+$$
+y = \beta_0 + \beta \times \#\text{minor alleles}
+$$
