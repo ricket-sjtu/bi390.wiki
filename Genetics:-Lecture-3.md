@@ -1,4 +1,4 @@
-# Introduction to PLink
+# Lecture 3: Introduction to PLink
 ___
 
 ## Overview
@@ -38,3 +38,88 @@ ___
 - Epistasis
 - Gene-environment interaction with continuous/dichotomous environmental factors
 - Meta-analysis
+
+
+## Input Files
+- Genotype data is text file:
+  * Pedigree file (*.ped)
+  * Map file (*.map)
+- Genotype data is binary file:
+  * Fam file (*.fam)
+  * Bim file (*.bim)
+  * Bed file (*.bed)
+
+## Pedigree File (*.ped)
+- The first 6 columns are mandatory:
+  * Family ID
+  * Individual ID
+  * Paternal ID
+  * Maternal ID
+  * Sex: 1-Male; 2-Female; Other-Unknown
+  * Phenotype
+
+## Map File (*.map)
+- Four columns:
+  * Chromosome (1-22, X or 0 if unplaced)
+  * SNP identifier (rs number)
+  * Genetic distance (in Morgan)
+  * Base-pair position (in bp)
+
+### Task 1: Creating binary file
+```
+## input: myfile.ped, myfile.map
+plink --file myfile --make-bed --out myfile
+```
+generates
+- `myfile.fam`
+- `myfile.bed`
+- `myfile.bim`
+
+## Data management tasks:
+- Inclusion/Exclustion criteria options:
+  * `--keep mylist.txt`; `--remove mylist.txt`
+  * `--extract mysnps.txt`; `--exclude mysnps.txt`
+  * `--chr 6`; `--from rs273744 --to rs89883`
+- Other:
+  * `--make-bed`; `--recode`; `--bmerge`
+- Using files with genotypes:
+  * `--pheno`; `--all-pheno`; `--mpheno`
+
+## Quality Control
+- Summary statistics options:
+  * Minor allele frequencies: `--freq`
+  * SNP missing rate: `--missing`
+  * Individual missing rate: `--missing`
+  * Hardy-Weinberg Equilibrium: `--hardy`
+- Inclusion/Exclusion Criteria
+  * MAF: `--maf`
+  * SNP missing rate: `--geno`
+  * Individual missing rate: `--mind`
+  * HWE: `--hwe`
+
+
+## Association Analysis
+- Basic association testing: `--assoc`; `--qassoc`
+- Stratified analysis: `--within myclusterfile.dat`
+- Covariates: `--covar -- mycovfile.dat`
+- GxE interaction: `--gxe mycovfile.dat`
+
+## Example: GWAS of Transferrin
+- Input files:
+  * `Transferrin.fam`
+  * `Transferrin.bed`
+  * `Transferrin.bim`
+  * `SNP_List.txt` contains a list of SNPs of interest
+  *   
+- Use the R script to inspect the files:
+  * Sample size: number of individuals
+  * Number of SNPs
+  * Is the phenotype distributed approximately normal?
+- Quality check
+  * Allele frequencies: `plink --bfile Transferrin --freq --out Trans_freq`
+  * Calculate missing rates: `plink --bfile Transferrin --missing --out Trans_missing`
+  * HWE: `plink --bfile Transferrin --hardy --out Trans_hardy`
+- Run a GWAS:
+```
+plink --bfile Transferrin --pheno Tr.pheno --maf .05 --geno .01 --hwe .001 --assoc --out Trans_GWAS_add
+```
