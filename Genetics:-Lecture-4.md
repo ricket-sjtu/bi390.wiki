@@ -203,4 +203,20 @@ $$
   * minP
   * Collapsing
 
+## Reference
+- Wang, Kai, Mingyao Li, and Maja Bucan. ”Pathway-based
+approaches for analysis of genomewide association studies.”
+The American Journal of Human Genetics (2007): 1278-1283.
+- Yu, Kai, et al. ”Pathway analysis by adaptive combination of
+Pvalues.” Genetic epidemiology (2009): 700-709.
+- Wu, Michael C., et al. ”Powerful SNP-set analysis for
+case-control genome-wide association studies.” The American
+Journal of Human Genetics 86.6 (2010): 929-942.
+- Wu, Michael C., and Xihong Lin. ”Prior biological
+knowledge-based approaches for the analysis of genome-wide
+expression profiles using gene sets and pathways.” Statistical
+methods in medical research (2009): 577-593.
+- Goeman, Jelle J., and Peter Bhlmann. ”Analyzing gene
+expression data in terms of gene sets: methodological issues.”
+Bioinformatics (2007): 980-987.
   
