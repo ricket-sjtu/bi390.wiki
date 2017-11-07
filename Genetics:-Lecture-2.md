@@ -49,5 +49,13 @@ y = \beta_0 + \beta \times \\#\textrm{minor_alleles}
 $$
 - __Dominant model__:
 $$
-y = \beta_0 + \beta \times I(G="AA")
+y = \beta_0 + \beta \times I(G \neq "AA")
+$$
+- __Recessive model__:
+$$
+y = \beta_0 + \beta \times I(G \eq "aa")
+$$
+- __Two degrees of freedom model__:
+$$
+y = \beta_0 + \beta_{Aa} \times I(G \eq "Aa") + \beta_{aa} \times I(G \eq "aa") 
 $$
