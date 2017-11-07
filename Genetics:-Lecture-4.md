@@ -182,3 +182,9 @@ $$
 $$
 ES(S) = \max_{1 \le j \le N} \| \sum_{i=1}^j X_i \|
 $$
+- Compute the p-value:
+  * Randomly permute the class label;
+  * Re-rank the SNPs/genes
+  * Recompute the $ES(S)$ based on the generated ranked list
+  * Repeat the approach $n$ times
+  * Calculate the empirical p-value
