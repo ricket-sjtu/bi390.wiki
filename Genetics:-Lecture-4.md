@@ -144,3 +144,37 @@ where $h(\mathbf{X}_i)$ models nonparametrically the effects of the SNP sets.
   * interactions
   * non-linearity
 - More often used in __analysis of rare variants__.
+
+## Over-representation Analysis (ORA)
+- Start from a list of "significant" SNPs:
+  * based on multiple comparsons as mentioned earlier
+  * 100 SNPs with smallest p-values
+  * Top 5\% SNPs with smallest p-values
+  * Many other ways ...
+- Look for an over-representation of the SNPs in the pathway among most "significant" SNPs
+- Or over-representation of "most significant" SNPs in the pathway
+- Testing methods:
+  * Fisher's exact test
+  * $\chi^2$-test
+  * Hypergeometric test
+  * Binomial proportions $z$-test
+- Choice of test is unimportant in practice
+
+## ORA: Critism
+- All of the tests above require __assumption of independence__ among SNPs.
+- Bias of gene lengths
+- Alternative approach:
+  * Conduct a gene-level approach (multiple regression) to get a single p-value for all the SNPs in the gene.
+  * Apply ORA on the genes (rather than SNPs) level
+- LD and length bias are NOT the biggest issue.
+
+## Gene Set Enrichment Analysis (GSEA)
+1. Rank all $N$ SNPs/genes based on their p-values to obtain $L$, the SNPs/genes list
+2. Calculate the enrichment score (ES) for the data set:
+  * For the $i$-th gene in $L$, $G_i$
+$$
+X_i = \begin{cases}
+\sqrt{N_{S^c}/N_S} & \mbox{if } G_i \in S \\\\
+\sqrt{N_{S}/N_{S^c}} & \mbox{if } G_i \not\in S 
+\end{cases}
+$$
