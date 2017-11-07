@@ -81,3 +81,35 @@ ___
   * Gene set enrichment analysis (GSEA)
   * minP, collapsing, Combined p-value, VC-tests
   * Graph theory methods
+
+## minP method
+- IDEA: Let the smallest individual SNP p-value be the p-value for the entire pathway.
+- Multiple testing correction:
+  * Bonferroni correction
+  * Compute the effective number of tests
+  * Permutation-based approach
+
+## Combined p-value approach
+- IDEA: Combine the p-values across the SNPs in the gene
+- Steps: 
+1. Test each individual SNP for association.
+2. Combine the p-value for top SNPs, e.g., using Fisher's method
+- Challenge: NO LD among the SNPs
+  * Permutation-based study
+- Variations include taking only top few p-values
+
+
+## Averaging/Collapsing approach
+- IDEA: Can we collapse multiple SNPs into a single value?
+- __Weighted average__:
+$$
+C_i = \sum_{j=1}^p w_j x_{ij}
+$$
+  * $C_i$ is a __super-SNP__;
+  * test for association between $C = \{C_i\}$ and outcome $y$, using linear regression
+- Common approaches to get $w_j$:
+  * Simple average
+  * Inverse of MAF
+  * p-values from previous studies
+  * PCA (1st or many)
+  * Supervised approaches
