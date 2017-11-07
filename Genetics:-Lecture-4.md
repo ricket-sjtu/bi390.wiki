@@ -113,3 +113,34 @@ $$
   * p-values from previous studies
   * PCA (1st or many)
   * Supervised approaches
+
+## Similarity-based method: Global test
+- a.k.a variance-component method
+- Regression model to predict the phenotype based on SNPs:
+$$
+g(E(y_i)) = \alpha'Z + \beta_1 x_{i1} + \beta_2 x_{i2} + \ldots + \beta_p x_{ip} 
+$$
+where
+  * $x_{ij}$ is the genotype value for the $j^{\text{th}}$ SNP for the $i^{\text{th}}$ individual
+  * $Z_i$ is the covariates
+  * $g(\cdot)$ is the link function (e.g., logit)
+- Testing for the joint effect of the SNPs is equivalent to testing:
+$$
+H_0: \beta_1 = \beta_2 = \dots = \beta_{N_s} = 0
+$$
+- Assuming $\beta_i$'s are iid with mean 0 and variance $\tau^2$, this can turn testing into:
+$$
+H_0: \tau^2 = 0
+$$
+- Can use either asymptotic or permutation to obtain the p-values.
+
+## Variance-component method: Kernel regression
+- Generalize the variance-component method to nonparametric regression setting:
+$$
+g(E(y_i)) = \alpha'\mathbf{Z} + h(\mathbf{X}_i) 
+$$
+where $h(\mathbf{X}_i)$ models nonparametrically the effects of the SNP sets.
+- Allows for "complex" effects of the SNPs on outcome:
+  * interactions
+  * non-linearity
+- More often used in __analysis of rare variants__.
