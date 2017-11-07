@@ -188,3 +188,19 @@ $$
   * Recompute the $ES(S)$ based on the generated ranked list
   * Repeat the approach $n$ times
   * Calculate the empirical p-value
+
+## Statistical consideration
+> $H_0$: Pathway is not associated with the outcome.
+
+### Two different null hypotheses
+- Competitive Null Hypothesis:
+> The SNPs in $S$ are as often associated with the outcome as the the SNPs not in $S$.
+  * Over-representation analysis (ORA)
+  * GSEA
+- Self-contained Null Hypothesis:
+> No SNPs in $S$ are associated with the outcome.
+  * Variance-component tests
+  * minP
+  * Collapsing
+
+  
