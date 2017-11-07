@@ -71,4 +71,8 @@ $$
 - __Statistical testing__:
   * $H_0: \beta_1 = 0$ vs. $H_1: \beta_1 \neq 0$
   * $T = \frac{\hat{\beta_1}}{\sqrt{var(\beta_1)}} \sim t_{N-2} \approx N(0,1)$ for large $N$.
-  * $T^2 = \frac{\hat{\beta_1}^2}{var(\beta_1)} \sim F_{1,N-2} \approx \chisq^2_1$ for large $N$.
+  * $T^2 = \frac{\hat{\beta_1}^2}{var(\beta_1)} \sim F_{1,N-2} \approx \chi^2_1$ for large $N$.
+ where
+$$
+var(\hat{\beta_1}) = \frac{\sigma_{\epsilon^2}}{S_{XX}}
+$$ where $S_{XX}$ is the corrected sum square of $X_i$s.
