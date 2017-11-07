@@ -43,7 +43,11 @@ $$
 
 ## QTL mapping
 - Linear regression with genetic markers as the predictors and including other covariates
-- Additive model:
+- __Additive model__:
 $$
 y = \beta_0 + \beta \times \\#\textrm{minor_alleles}
+$$
+- __Dominant model__:
+$$
+y = \beta_0 + \beta \times I(G="AA")
 $$
