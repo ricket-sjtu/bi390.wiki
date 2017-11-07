@@ -178,3 +178,7 @@ X_i = \begin{cases}
 \sqrt{N_{S}/N_{S^c}} & \mbox{if } G_i \not\in S 
 \end{cases}
 $$
+  * The enrichment score for $S$:
+$$
+ES(S) = \max_{1 \le j \le N} \| \sum_{i=1}^j X_i \|
+$$
