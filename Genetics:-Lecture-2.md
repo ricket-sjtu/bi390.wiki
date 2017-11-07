@@ -74,5 +74,23 @@ $$
   * $T^2 = \frac{\hat{\beta_1}^2}{var(\beta_1)} \sim F_{1,N-2} \approx \chi^2_1$ for large $N$.
  where
 $$
-var(\hat{\beta_1}) = \frac{\sigma_{\epsilon^2}}{S_{XX}}
+var(\hat{\beta_1}) = \frac{\sigma_{\epsilon}^2}{S_{XX}}
 $$ where $S_{XX}$ is the corrected sum square of $X_i$s.
+
+## Calculating Statistical Power
+$$
+Y = \beta_0 + \beta_1 X + \epsilon
+$$
+- For simplicity, we pre-standardize $Y$ so that $\sigma_Y^2 = 1$
+- Let $p(A) = p$
+$$
+\sigma_Y^2 = \beta_1^2 \sigma_X^2 + \sigma_{\epsilon}^2 = 2p(1-p)\beta_1^2 + \sigma_{\epsilon}^2
+$$
+- Let $h_s^2 = 2p(1-p)\beta_1^2$, then
+$$
+h_s^2 = 1 - \sigma_{\epsilon}^2
+$$
+- therefore,
+$$
+Var(\hat(\beta_1)) = \frac{\sigma_{\epsilon}^2}{S_{XX}} \approx \frac{\sigma_{\epsilon}^2}{N(2p(1-p))} = \frac{1-h_s^2}{2Np(1-p)}
+$$
