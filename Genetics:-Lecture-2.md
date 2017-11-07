@@ -98,3 +98,9 @@ $$
 $$
 \lambda = E(T)^2 \approx \frac{\beta_1^2}{Var(\hat{\beta_1})} = \frac{N h_s^2}{1 - h_s^2}
 $$
+
+## Computing the Requried Samples Size
+$$
+N = \frac{h_s^2}{1-h_s^2}\left(z_{1-\alpha/2} + z_{1-\beta} \right)^2
+$$
+where $\alpha$ is the type-I error, while $\beta$ is the type-II error. Thus $1-\beta$ is the power we want to achieve.
