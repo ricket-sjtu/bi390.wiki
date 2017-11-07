@@ -104,3 +104,4 @@ $$
 N = \frac{h_s^2}{1-h_s^2}\left(z_{1-\alpha/2} + z_{1-\beta} \right)^2
 $$
 where $\alpha$ is the type-I error, while $\beta$ is the type-II error. Thus $1-\beta$ is the power we want to achieve.
+- [Genetic power calculator](https://pngu.mgh.harvard.edu/~purcell/gpc)
