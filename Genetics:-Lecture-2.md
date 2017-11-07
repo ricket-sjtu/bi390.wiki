@@ -92,5 +92,9 @@ h_s^2 = 1 - \sigma_{\epsilon}^2
 $$
 - therefore,
 $$
-Var(\hat(\beta_1)) = \frac{\sigma_{\epsilon}^2}{S_{XX}} \approx \frac{\sigma_{\epsilon}^2}{N(2p(1-p))} = \frac{1-h_s^2}{2Np(1-p)}
+Var(\hat{\beta_1}) = \frac{\sigma_{\epsilon}^2}{S_{XX}} \approx \frac{\sigma_{\epsilon}^2}{N(2p(1-p))} = \frac{1-h_s^2}{2Np(1-p)}
+$$
+- To compute the power, we need to obtain the expected value of the non-centrality parameter $\lambda$ of the chi-squared distribution:
+$$
+\lambda = E(T)^2 \approx \frac{\beta_1^2}{\Var(\hat{\beta_1})} = \frac{N h_s^2}{1 - h_s^2}
 $$
