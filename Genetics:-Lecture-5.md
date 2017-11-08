@@ -17,3 +17,32 @@ ___
 - PCA is a unsupervised learning approach for dimensionality reduction through orthogonal linear transformation of the original data to a new coordinate system.
 - PCs are calculated as the covariates to explain the difference among the sample individuals in the genetic data
 - EIGENSTRAT (Price et al., 2006) is a popular implementation of PCA.
+
+## Data structure
+- $n$ individuals, indexed by $i=1,2,\ldots,n$
+- $m$ autosomal genetic markers, indexed by $j=1,2,\ldots,m$
+- genetic value for marker $j$ of individual $i$ is $x_{ij} \in \{0,1,2\}$ to denote the number of reference alleles
+- Center and standardize the genetic values:
+$$
+z_{ij} = \frac{x_{ij}}{\sqrt{p_j(1-p_j)}}
+$$
+where $p_j$ is the expected allele frequence for marker $j$.
+
+
+## Genetic correlation estimation
+- Given: $\mathbf{Z} \in \mathbb{R}^{n \time m}$
+- genetic correlation matrix $\hat{\Phi} \in \mathbb{R}^{n \times n}$:
+$$
+\hat{\Phi} = \frac{1}{m} \mathbf{Z}\mathbf{Z}^T
+$$
+- $\hat{\phi}_{ij}$ is the average genome-wide correlation between individual $i$ and $j$.
+- The individuals with same/similar ancestry show more genetically correlated than those with different ancestry.
+
+
+## Standard PCA
+- Standard PCA is performed by eigendecomposing the genetic correlation matrix $\hat{\Phi}$
+- Orthogonal axes of variation, linear combination of SNPs, that best explain the genotypic variability amongst the $n$ individuals are identified.
+- The results:
+  * A set of $n$ length-$n$ eigenvectors, $(\mathbf{v}_1, \ldots, \mathbf{v}_n)$, where $\mathbf{v}_d$ is the column vector of coordinates along $d^{th}$ axis
+  * and a corresponding set of eigenvalues, $(\lambda_1 \ge \lambda_2  \ge \ldots \ge \lambda_n)$ in decreasing order, where $\lambda_d$ is proportional to the percentage of variability explained by $\mathbf{v}_d$
+- These eigenvectors (PCs) are used as surrogates for population structure.  
