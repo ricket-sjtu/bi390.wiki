@@ -77,8 +77,10 @@ $$ via 2-df test.
 - Primarily useful for gene discovery: significance does NOT EXPLICITLY inform interaction analysis.
 - A toy data:
   * $Y=1$
+
 | | $G=1$ | $G=0$ |
 | --- | --- | --- |
 |$E=1$ | 112 | 64 |
 |$E=0$ | 112 | 112 |
+
   * $Y=0$
