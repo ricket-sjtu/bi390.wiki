@@ -116,7 +116,7 @@ C_i = \sum_{j=1}^p w_j g_{ij}
 $$
 where
 $$
-w_j = 1/O\sqrt{\text{MAF}_j(1-\text{MAF}_j)}
+w_j = 1/\sqrt{\text{MAF}_j(1-\text{MAF}_j)}
 $$
 
 ## Burden test: CMC test
