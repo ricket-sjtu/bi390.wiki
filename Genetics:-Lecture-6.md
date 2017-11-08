@@ -52,3 +52,17 @@ $$
 - Missing or misspecified relatedness can lead to spurious associations in genetic association studies.
 
 ## Correcting for population structure and relatedness: Linear mixed models (LMMs)
+$$
+\mathbf{Y} = \mathbf{W\beta + G_s \gamma + g + \epsilon}
+$$
+- __Fixed effect__:
+  * $\mathbf{W} \in \mathbb{R}^{n \times (w+1)}$ is the matrix of covariates including the intercept term
+  * $\mathbf{\beta} \in \mathbb{R}^{(w+1)}$ is the coefficent for covarites, denoting the effect of each covariate.
+  * $\gamma$ is the scalar association parameter of interest, measuring the effect of genotype on phenotype.
+- __Random effects__:
+  * $\mathbf{g} \in \mathbb{R}^n \sim N(\mathbf{0}, \sigma_g^2 \mathbf{\Phi})$ denotes the polygenic effects.
+     - $\sigma_g^2$ represents additive genetic variance
+     - $\mathbf{\Phi}$ is the matrix for pairwise measures of genetic relatedness.
+  * $\epsilon \in \mathbb{R}^n \sim N(0, \sigma_e^2 \mathbf{I})$
+     - $\sigma_e^2$ represents non-genetic variance due to non-genetic effects
+     - i.i.d 
