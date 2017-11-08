@@ -36,3 +36,19 @@ $$
 \tilde{A_{r_s}} = \frac{A_{r_s}}{\lambda}
 $$
 6. Now $\tilde{A_{r_s}} \sim \chi^2_{df=1}$ can be used to compute the $p$-value.
+
+
+## Correcting for population structure: PCA
+- Price et al. (2016): __EIGENSTRAT__
+1. Conduct PCA on the standardized genetic correlation matrix, and compute the top principal components.
+2. Use the top PCs as covariates in a multiple linear regression model to correct for population structure:
+$$
+Y = \beta_0 + \beta_1 X + \beta_2 PC_1 + \beta_3 PC_2 + \ldots + \epsilon
+$$
+3. $H_0: \beta_1 = 0$ versus $H_a: \beta_1 \neq 0$
+- Key points:
+  * EIGENSTRAT was developed for unrelated samples with population structure.
+  * Method may be invalid for data with related samples.
+- Missing or misspecified relatedness can lead to spurious associations in genetic association studies.
+
+## Correcting for population structure and relatedness: Linear mixed models (LMMs)
