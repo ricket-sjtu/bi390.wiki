@@ -31,3 +31,90 @@ $$
       | MAF | 0.1 | 0.01 | 0.001 | 0.0001 |
       | :---: | --- | --- | --- | --- |
       | $n$ | 33 | 344 | 3453 | 34537 |
+  * That means large sample size is required to observe a rare variant.
+- There are a lot more rare variants than common, resulting in higher multiple testing burden.
+- Much larger sample size is needed to achieve a sufficient statistical power.
+
+
+## Association of rare variants: Challenges
+- Individual rare variant analyses are underpowered.
+- __Cost-effective study design__ is needed to genotype a large number of individuals.
+- __Powerful statistical methods and strategies__ are required to test for association:
+  * Set-based analysis: region/gene/pathway/network analysis
+  * Integrated analysis utilizing the other functional knowledge
+
+
+## Region-based analysis of rare variants
+- Strategy:
+  * Identify all observed variants (common/rare) within a sequenced (sub-)region
+  * Region can be within a gene, or within a regulatory region
+  * Test the joint effects of both common and rare variants while adjusting for covariates.
+
+## Regression models
+- $p$ variants within a given region:
+$$
+\mathbf{G}_i = (g_{i1}, g_{i2}, \ldots, g_{ip})^T, g_{ij} \in \{0, 1, 2\}
+$$
+- Covariates $\mathbf{X}_i$ can be age, gender, PCs (for population stratification)
+- Continuous/binary traits:
+$$
+g(\mu_i) = \alpha_0 + \mathbf{X}_i^T \mathbf{\alpha} + \mathbf{G}_i^T \mathbf{\beta}
+$$
+- Test of no region effect:
+$$
+H_0: \mathbf{\beta} = (\beta_1, \beta_2, \ldots, \beta_p) = 0
+$$
+
+## Statistical tests: Categories
+- Burden/Collapsing tests
+- Supervised/Adaptive Burden/Collapsing tests
+- Variance component (similarity) based tests
+- Omnibus tests: Hedge against different scenarios
+
+## Burden tests
+- Aggregate rare variant information in a region into a __summary dose variable__.
+  * Binary Collapsing: CAST
+  * CMC
+  * Count Collapsing: MZ (GRANVIL)
+  * Weighted sum tests
+- Most powerful if _all rare variants are causal variants with the same effect size and same direction.
+
+## Burden tests: Principle
+- If $p$ is large, then multivariate test $\mathbf{\beta} = 0$ is not powerful.
+- __Collapsing__:
+  * Suppose $\beta_1 = \beta_2 = \dots = \beta_p = \beta$
+  * $g(\mu_i) = \alpha_0 + \mathbf{X}_i^T \alpha + C_i \beta$
+  * $C_i = \sum_{j=1}^p g_{ij}$ is the genetic burden
+  * Test $H_0: \beta = 0$
+- __Example__: Collapse rare variants
+
+| $Y$ | $G_1, G_2, G_3, G_4$ | $C$ |
+| --- | --- | --- |
+| 1 | 1,0,0,0 | 1 |
+| 1 | 0,1,0,0 | 1 |
+| 1 | 0,0,1,1 | 2 |
+| . | .,.,.,. | . |
+| 0 | 0,0,0,0 | 0 |
+| 0 | 0,0,0,0 | 0 |
+| 0 | 0,0,0,0 | 0 |
+
+- Different models to compute $C_i$:
+  * __CAST__: Existence of any rare variants can cause loss of function of a region:
+$$
+C_i = \begin{cases}
+1 & \sum_{j=1}^p g_{ij} > 0 \\\\
+0 & \sum_{j=1}^p g_{ij} = 0
+\end{cases}
+$$
+  * __MZ-test__: Dominant genetic model:
+$$
+C_i = \sum_{j=1}^p I(g_{ij} > 0)
+$$
+  * __Weighted burden__: Assuming that rarer variant has larger effect
+$$
+C_i = \sum_{j=1}^p w_j g_{ij}
+$$
+where
+$$
+\beta_j = w(\text{MAF}_j)\beta, w(\text{MAF}_j) = \sqrt{\text{MAF}_j(1-\text{MAF}_j)}
+$$
