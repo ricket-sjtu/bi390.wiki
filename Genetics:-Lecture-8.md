@@ -116,5 +116,23 @@ C_i = \sum_{j=1}^p w_j g_{ij}
 $$
 where
 $$
-\beta_j = w(\text{MAF}_j)\beta, w(\text{MAF}_j) = \sqrt{\text{MAF}_j(1-\text{MAF}_j)}
+w_j = 1/O\sqrt{\text{MAF}_j(1-\text{MAF}_j)}
+$$
+
+## Burden test: CMC test
+- Li and Leal (2008), Am. J. Hum. Genet.
+- One of the variant of burden test
+- Algorithm:
+  * Group variants based on their MAFs;
+  * Collapse each group using CAST approach;
+  * Conduct Hotelling's test
+
+## Burden test: Original weighted sum
+- Madsen and Browning (2008), Plos Genet
+- __Binary trait without covariates__
+- __Control only MAF__ and __rank sum test__
+  * $w_j = 1/\sqrt{q_j^u (1-q_j^u)}$, where $q_j^u$ is the estimated MAF from control samples only.
+  * Test statistic:
+$$
+C_i = \sum_{j=1}^p w_j g_{ij}; \;T_{wst} = \sum_{i \in case} rank(C_i)
 $$
