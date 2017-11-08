@@ -102,7 +102,7 @@ $$
 - Zhang at al. (2010), Nat Genet
 - Lippert et al. (2011), Nat Methods
 - Zhou & Stephens (2012), Nat Genet
-- Svishcheva (2012), Nat,Genet
+- Svishcheva (2012), Nat Genet
 
 ## GMMAT: Logistic Mixed Model for Dichotomous Phenotypes
 $$
@@ -115,3 +115,36 @@ $$
   * $\tau_g$ is the variance component parameter for polygenic effects.
 - GMMAT tests for the association parameter under the null hypothesis:
 > $H_0: \gamma = 0$
+
+## ROADTRIPS: Testing for Dichotomous Phenotypes
+- Thornton and McPeek (2010), Am. J. Hum. Genet.
+- Also incoporates an empirical covariance matrix, $\hat{\mathbf{\Psi}}$
+- Developed for valid association testing in case-control samples with partially or completely unknown population and pedigree structure.
+- Extended to a number of tests including Pearson's $\chi^2$ tests and Cochrane-Armitage trend test.
+
+
+## Reference
+- Chen H, Wang C, Conomos MP, Stilp AM, Li Z, Sofer T,
+Szpiro AA, Chen W, Brehm JM, Celedn JC, Redline S,
+- Papanicolaou GJ, Thornton T, Laurie CC, Rice K, Lin X
+(2016) Control for Population Structure and Relatedness for
+Binary Traits in Genetic Association Studies via Logistic Mixed
+Models. American Journal of Human Genetics. 98,653-666.
+- Devlin B, Roeder K (1999). Genomic control for association
+studies. Biometrics 55, 997-1004.
+- Kang, H. M., Sul, J. H., Service, S. K., Zaitlen, N. A., Kong,
+S.Y., Freimer, N. B., Sabatti, C. Eskin, E. (2010) Variance
+component model to account for sample structure in
+genome-wide association studies. Nature Genetics 42,
+348-354.
+- Price AL, Patterson NJ, Plenge RM, Weinblatt ME, Shadick
+NA, Reich D (2006). Principal components analysis corrects
+for stratification in genome-wide association studies. Nature
+Genet. 38, 904-909.
+- Thornton, T., McPeek, M.S. (2010). ROADTRIPS:
+Case-Control Association Testing with Partially or Completely
+Unknown Population and Pedigree Structure. Am. J. Hum.
+Genet. 86, 172-184.
+- Zhou, X., Stephens, M. (2012). Genome-wide efficient
+mixed-model analysis for association studies. Nature Genetics
+44,821-824.
