@@ -46,3 +46,12 @@ $$
   * A set of $n$ length-$n$ eigenvectors, $(\mathbf{v}_1, \ldots, \mathbf{v}_n)$, where $\mathbf{v}_d$ is the column vector of coordinates along $d^{th}$ axis
   * and a corresponding set of eigenvalues, $(\lambda_1 \ge \lambda_2  \ge \ldots \ge \lambda_n)$ in decreasing order, where $\lambda_d$ is proportional to the percentage of variability explained by $\mathbf{v}_d$
 - These eigenvectors (PCs) are used as surrogates for population structure.  
+
+## PCA for related samples: PC-AiR algorithm
+1. Estimate the relatedness of all pairs of individuals in the sample.
+2. Partition the sample into unrelated set and related set.
+3. Conduct PCA on the set of unrelated set.
+4. Predict PCs for the set of related individuals based on the genetic similarities with the unrelated set.
+
+## Admixed populations
+ 
