@@ -49,3 +49,36 @@ E[y_i] = \begin{cases}
 \beta_0 + \beta_g + (\beta_e + \beta_{ix}) E_i & G_i = 1
 \end{cases}
 $$
+- Operation:
+  * Regress $y$ on $G$, $E$ and $GxE$;
+  * Test for $H_0: \beta_{ix}=0$ using any 1-df tests.
+- Things to be careful
+  * __Scale__: particularly for continuous $y$;
+  * Malspecified model can result in considerable inflation of type I error;
+  * The power is relatively low.
+
+
+## Alternative strategies?
+- Exploit additional assumptions
+- Case-only analysis
+- Muti-SNPs by E testing (extension of gene/pathway level analysis, but much harder)
+- Intelligently selecting which SNPs to test
+
+
+## Joint tests of G + GxE
+- MAIN IDEA: Instead of just testing
+$$
+H_0: \beta_{ix} = 0
+$$
+we test
+$$
+H_0: \beta_g = \beta_{ix} = 0
+$$ via 2-df test.
+- Primarily useful for gene discovery: significance does NOT EXPLICITLY inform interaction analysis.
+- A toy data:
+  * $Y=1$
+| | $G=1$ | $G=0$ |
+| --- | --- | --- |
+|$E=1$ | 112 | 64 |
+|$E=0$ | 112 | 112 |
+  * $Y=0$
