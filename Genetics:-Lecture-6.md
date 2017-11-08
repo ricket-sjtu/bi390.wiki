@@ -60,19 +60,19 @@ $$
   * $\mathbf{\beta} \in \mathbb{R}^{(w+1)}$ is the coefficent for covarites, denoting the effect of each covariate.
   * $\gamma$ is the scalar association parameter of interest, measuring the effect of genotype on phenotype.
 - __Random effects__:
-  * $\mathbf{g} \in \mathbb{R}^n \sim N(\mathbf{0}, \sigma_g^2 \mathbf{\Phi})$ denotes the polygenic effects.
+  * $\mathbf{g} \in \mathbb{R}^n \sim N(\mathbf{0}, \sigma_g^2 \mathbf{\Psi})$ denotes the polygenic effects.
      - $\sigma_g^2$ represents additive genetic variance
-     - $\mathbf{\Phi} \in \mathbb{R}^{n \times n}$ is the matrix for pairwise measures of genetic relatedness.
+     - $\mathbf{\Psi} \in \mathbb{R}^{n \times n}$ is the matrix for pairwise measures of genetic relatedness.
   * $\epsilon \in \mathbb{R}^n \sim N(0, \sigma_e^2 \mathbf{I})$
      - $\sigma_e^2$ represents non-genetic variance due to non-genetic effects
      - i.i.d 
 - The problem for cryptic structure:
-> The relatedness matrix $\mathbf{\Phi}$ is unknown.
+> The relatedness matrix $\mathbf{\Psi}$ is unknown.
 - Then how to do?
 
 ## EMMAX: Using empicial genetic relatedness matrix (EGRM)
 - Kang et al. (2010), Nat Genet
-- $\hat{\mathbf{\Phi}}$ was estimated using SNPs across the whole genome:
+- $\hat{\mathbf{\Psi}}$ was estimated using SNPs across the whole genome:
 $$
 \hat{\phi_{ij}} = \frac{1}{S}\sum_{i=1}^S \frac{(G_i^s - 2 \hat{p_s})(G_j^s - 2\hat{p_s})}{2\hat{p_s}(1-\hat{p_s})}
 $$
@@ -84,8 +84,8 @@ where
 $$
 \mathbf{Y} = \mathbf{W\beta + g + \epsilon}
 $$
-- The variance components, $\sigma_g^2$ and $\sigma_e^2$, are then estimated using either maximum likelihood or restricted maximum likelihood (REML), with $Cov(\mathbf{Y})$ set to $\sigma_g^2 \mathbf{\hat{\Phi}} + \sigma_e^2 \mathbf{I}$ in the likelihood with fixed $\hat{\mathbf{\Phi}}$. 
+- The variance components, $\sigma_g^2$ and $\sigma_e^2$, are then estimated using either maximum likelihood or restricted maximum likelihood (REML), with $Cov(\mathbf{Y})$ set to $\sigma_g^2 \mathbf{\hat{\Psi}} + \sigma_e^2 \mathbf{I}$ in the likelihood with fixed $\hat{\mathbf{\Psi}}$. 
 - The EMMAX statistic is the score statistic for testing:
   * $H_0: \gamma = 0$
-using a generalized regression with $Var(\mathbf{Y}) = \Sigma$ evaluated at $\hat{\Sigma} = \hat{\sigma_g}^2 \mathbf{\hat{\Phi}} + \hat{\sigma_e}^2 \mathbf{I}$
+using a generalized regression with $Var(\mathbf{Y}) = \Sigma$ evaluated at $\hat{\Sigma} = \hat{\sigma_g}^2 \mathbf{\hat{\Psi}} + \hat{\sigma_e}^2 \mathbf{I}$
 - EMMAX computes $\hat{\sigma_g}^2$ and $\hat{\sigma_e}^2$ only once to reduce computational burden.
