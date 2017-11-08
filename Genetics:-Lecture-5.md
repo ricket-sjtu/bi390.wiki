@@ -54,4 +54,43 @@ $$
 4. Predict PCs for the set of related individuals based on the genetic similarities with the unrelated set.
 
 ## Admixed populations
- 
+- Some recent and ongoing genetic studies focused on __admixed populations__:
+> population characterized by ancestry derived from two or more ancestral populations that were reproductively isolated.
+- Admixed population arises from
+  * transalantic slave trade
+  * colonization of the Americans
+  * other long-distance migrations 
+ - Admixed population can be
+  * highly genetically heterogeneous
+  * forming population structure
+ - Statistical methods for estimating admixture are available
+
+## Supervised learning for ancestral admixture
+- Methods for supervised learning of ancestry proportion for an admixed individual
+  * ADMIXTURE
+  * FRAPPE
+- Common algorithms
+  * Hidden Markov Models (HMMs)
+  * Expectation-Maximization (EM)
+- Example:
+  * Sequence for an admixed individual:
+  * Sequences for samples selected from "homogeneous" reference population:
+
+## Reference
+- Alexander, D.H., Novembre, J., Lange, K. (2009). Fast
+model-based estimation of ancestry in unrelated individuals.
+Genome Res. 19,1655-1664.
+- Conomos MP, Miller M, Thornton T (2015). Robust Inference
+of Population Structure for Ancestry Prediction and
+Correction of Stratification in the Presence of Relatedness.
+Genetic Epidemiology 39, 276-93
+- Novembre, J., Johnson, T., Bryc, K., Kutalik, Z., Boyko,
+A.R., Auton, A., Indap, A., King, K.S., Bergmann, S., Nelson,
+M.R. (2008). Genes mirror geography within Europe. Nature
+456, 98-101.
+- Patterson,N., Price, A.L., Reich, D. (2006) Population
+structure and eigenanalysis. PLoS Genet. 2, e190.
+- Sabatti, C., Service, S. K., Hartikainen, A. L., Pouta, A.,
+Ripatti, S., Brodsky, J., et al. (2009). Genome-wide
+association analysis of metabolic traits in a birth cohort from
+a founder population. Nature Genetics., 41, 35-46.
