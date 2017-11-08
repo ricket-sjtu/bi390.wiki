@@ -27,7 +27,8 @@ $$
 n > \frac{\ln(1-\theta)}{2\ln(1-p)}
 $$
   * When $\theta=0.999$, then required minimum sample size should be
-
+<center>
 | MAF | 0.1 | 0.01 | 0.001 | 0.0001 |
 | :---: | --- | --- | --- | --- |
 | $n$ | 33 | 344 | 3453 | 34537 |
+</center>
