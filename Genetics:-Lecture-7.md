@@ -42,3 +42,10 @@ E[y_i] = \begin{cases}
 \beta_0 + \beta_g + \beta_e E_i & G_i = 1
 \end{cases}
 $$
+- If $H_0$ is false,
+$$
+E[y_i] = \begin{cases}
+\beta_0 + \beta_e E_i & G_i = 0\\\\
+\beta_0 + \beta_g + (\beta_e + \beta_{ix}) E_i & G_i = 1
+\end{cases}
+$$
