@@ -91,8 +91,8 @@ $$ via 2-df test.
 |$E=0$ | 100 | 100 |
 
 ## Joint G + GxE Analysis
-- $\logit(Pr(Y=1| G, E)) = \beta_0 + \beta_1 G + \beta_2 E$
+- $logit(Pr(Y=1| G, E)) = \beta_0 + \beta_1 G + \beta_2 E$
   * $p(H_0: \beta_1=0) = .070$, not significant!
-- $\logit(Pr(Y=1| G, E)) = \beta_0 + \beta_1 G + \beta_2 E + \beta_3 GE$
+- $logit(Pr(Y=1| G, E)) = \beta_0 + \beta_1 G + \beta_2 E + \beta_3 GE$
   * $p(H_0: \beta_3=0) = .051$, not significant!
   * But $p(H_0: \beta_1=\beta_3=0) = .029$, significant!
