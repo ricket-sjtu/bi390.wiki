@@ -134,5 +134,9 @@ $$
   * $w_j = 1/\sqrt{q_j^u (1-q_j^u)}$, where $q_j^u$ is the estimated MAF from control samples only.
   * Test statistic:
 $$
-C_i = \sum_{j=1}^p w_j g_{ij}; \;T_{wst} = \sum_{i \in case} rank(C_i)
+C_i = \sum_{j=1}^p w_j g_{ij}; T_{wst} = \sum_{i \in case} rank(C_i)
+$$
+  * Compute p-value from normal approximation:
+$$
+Z = (T_{wst} - \hat{\mu})/\hat{\sigma}
 $$
