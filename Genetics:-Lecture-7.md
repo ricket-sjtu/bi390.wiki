@@ -112,8 +112,8 @@ $$
   * Outcome: $Y_i$ from exponential distribution family and $\mu_i = E(Y_i)$
   * Non-genetic covariates $\mathbf{X}_i \in \mathbb{R}^q$
   * Environment factor $E_i$
-  * A gorup of $p$ variants $\mathbf{G}_i = (G_{i1}, \ldots, G_{ip})^T \in \mathbb{R}^p$
-  * A $p$-vector of interaction terms $S_i = (G_{i1}E_i, G_{i2}E_i, \ldots, G_{ip}E_i)$
+  * A group of $p$ variants $\mathbf{G_i} = (G_{i1}, \ldots, G_{ip})^T \in \mathbb{R}^p$
+  * A $p$-vector of interaction terms $S_i = (G_{i1}E_i, G_{i2}E_i, \ldots, G_{ip}E_i)^T$
 - We are interested in testing:
 $$
 H_0: \beta_4 = 0
