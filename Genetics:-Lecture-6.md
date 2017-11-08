@@ -66,3 +66,26 @@ $$
   * $\epsilon \in \mathbb{R}^n \sim N(0, \sigma_e^2 \mathbf{I})$
      - $\sigma_e^2$ represents non-genetic variance due to non-genetic effects
      - i.i.d 
+- The problem for cryptic structure:
+> The relatedness matrix $\mathbf{\Phi}$ is unknown.
+- Then how to do?
+
+## EMMAX: Using empicial genetic relatedness matrix (EGRM)
+- Kang et al. (2010), Nat Genet
+- $\hat{\mathbf{\Phi}}$ was estimated using SNPs across the whole genome:
+$$
+\hat{\phi_{ij}} = \frac{1}{S}\sum_{i=1}^S \frac{(G_i^s - 2 \hat{p_s})(G_j^s - 2\hat{p_s})}{2\hat{p_s}(1-\hat{p_s})}
+$$
+where 
+  * $S$: number of SNPs used for inference (larger is better)
+  * $G_i^s$: the genetic value for SNP $s$
+  * $\hat{p_s}$: expected frequency for SNP $s$
+- The EMMAX mixed model first considers the following model without including any of the SNPs as fixed effect:
+$$
+\mathbf{Y} = \mathbf{W\beta + g + \epsilon}
+$$
+- The variance components, $\sigma_g^2$ and $\sigma_e^2$, are then estimated using either maximum likelihood or restricted maximum likelihood (REML), with $Cov(\mathbf{Y})$ set to $\sigma_g^2 \mathbf{\hat{\Phi}} + \sigma_e^2 \mathbf{I}$ in the likelihood with fixed $\hat{\mathbf{\Phi}}$. 
+- The EMMAX statistic is the score statistic for testing:
+  * $H_0: \gamma = 0$
+using a generalized regression with $Var(\mathbf{Y}) = \Sigma$ evaluated at $\hat{\Sigma} = \hat{\sigma_g}^2 \mathbf{\hat{\Phi}} + \hat{\sigma_e}^2 \mathbf{I}$
+- EMMAX computes $\hat{\sigma_g}^2$ and $\hat{\sigma_e}^2$ only once to reduce computational burden.
