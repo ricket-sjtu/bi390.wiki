@@ -30,7 +30,7 @@ where $p_j$ is the expected allele frequence for marker $j$.
 
 
 ## Genetic correlation estimation
-- Given: $\mathbf{Z} \in \mathbb{R}^{n \time m}$
+- Given: $\mathbf{Z} \in \mathbb{R}^{n \times m}$
 - genetic correlation matrix $\hat{\Phi} \in \mathbb{R}^{n \times n}$:
 $$
 \hat{\Phi} = \frac{1}{m} \mathbf{Z}\mathbf{Z}^T
