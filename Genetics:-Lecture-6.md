@@ -1,0 +1,38 @@
+# Lecture 6: GWAS on Samples with Population Structures
+___
+
+## Genome-wide association studies
+- Large-scale genomic studies with
+  * Tens of thousands of individuals
+  * Millions of genotyped SNPs
+  * Phenotype or trait values, dichotomous or quantitative (continuous)
+- The observations in association studies can be confounded by population structures
+  * Population structure means the existence of subgroups in the population with ancestral difference.
+- Neglecting the population structure can lead to __false positives__ or __spurious association__.
+- Serious concern for almost all association studies.
+
+## Genotype and phenotype data
+- Let $Y=(y_1, \ldots, y_n)^T \in \mathbb{R}^n$ denotes the phenotypic data.
+- For a single SNP $s$, the genotype data is $G_s = (g_1^s, g_2^s, \ldots, g_n^s)$ where $g_i^s \in \{0,1,2\}$ indicates the number of reference alleles for individual $i$ at SNP $s$.
+
+
+## Correcting for population structure: Genomic control
+- Devlin and Roeder (1999)
+- Algorithm:
+1. For each SNP, compute the Cochrane-Armitage trend test statistic:
+$$
+A_{r_s} = Nr_{G_s Y}^2
+$$
+where $r_{G_s Y}$ is the correlation between the genotype at $s$ and the phenotype $Y$.
+2. If no population structure is present, $A_{r_s}$ will follow $\chi^2(df=1)$
+3. If population structure is present, then the distribution will deviate from $\chi^2(df=1)$ due to an inflated variance.
+4. Compute the correction factor for cryptic structure:
+$$
+\lambda = \frac{\text{median}(A_{r_s})}{.456}
+$$
+where .456 is the median for a standard $\chi^2$ distribution with one degree of freedom.
+5. The uniform inflation factor can now be used to correct for the Cochrane-Armitage trend test statistic:
+$$
+\tilde{A_{r_s}} = \frac{A_{r_s}}{\lambda}
+$$
+6. Now $\tilde{A_{r_s}} \sim \chi^2_{df=1}$ can be used to compute the $p$-value.
