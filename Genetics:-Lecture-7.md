@@ -11,4 +11,34 @@ ___
 - a.k.a __multiplicative interaction__, __Effect modification__
 > One variable changes the effect of the other on outcome, resulting in deviation from additivity.
 
-## 
+## GxE interactions
+- Complex diseases are caused by interplay of gene and environment.
+- Identification of GxE can aid disease prevention.
+- What is "environment"?
+  * Non-genetic
+  * Exposures, objective measures
+  * Treatment
+  * Other SNPs
+
+## Marginal analysis of GxE interactions
+- IDEA: Assess statistical interaction between a single exposure of interest and each SNP
+- Testing approaches:
+  * Two-way interaction in regression model (standard)
+  * Alternative designs
+  * Testing joint G and GxE effects
+  * Others
+- Multiple comparison corrections: Bonferroni, FDR
+
+## Stanard two-way interaction analysis for quantitative trait
+$$
+y_i = \beta_0 + \beta_g G_i + \beta_e E_i + \beta_{ix} G_i E_i + \epsilon_i
+$$
+- Test for interaction effect:
+> $H_0: \beta_{ix} = 0$
+- If $H_0$ is true,
+$$
+E[y_i] = \begin{cases}
+\beta_0 + \beta_e E_i & G_i = 0\\\\
+\beta_0 + \beta_g + \beta_e E_i & G_i = 1
+\end{cases}
+$$
