@@ -140,3 +140,10 @@ $$
 $$
 Z = (T_{wst} - \hat{\mu})/\hat{\sigma}
 $$
+
+## Power of burden tests
+- It depends on
+  * Number of the variants of effect
+  * Number of the variants of no effect
+  * Direction of the effects
+- Very powerful if most of the variants have effects of same direction.
