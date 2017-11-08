@@ -96,3 +96,25 @@ $$ via 2-df test.
 - $logit(Pr(Y=1| G, E)) = \beta_0 + \beta_1 G + \beta_2 E + \beta_3 GE$
   * $p(H_0: \beta_3=0) = .051$, not significant!
   * But $p(H_0: \beta_1=\beta_3=0) = .029$, significant!
+
+## Multi-SNPs by E interaction
+- Instead of looking at a single SNP at a time, can we conduct analysis at multi-SNPs level?
+- IDEA:
+  * Group SNPs in region/gene/pathway
+  * Test join interaction between all SNPs and an environmental factor
+- Many approaches for main SNP effects are intuitively applicable, but failed:
+  * Interaction term = $G \times E$ is correlated with both $G$ and $E$, which makes permutation methods more challenging.
+  * Null model should be correctly captured.
+- Consider the following GLM:
+$$
+g(\mu_i) = \mathbf{X}_i^T \beta_1 + \beta_2 E_i + \mathbf{G}_i^T \beta_3 + \mathbf{G}_i^T E_i \beta_4
+$$
+  * Outcome: $Y_i$ from exponential distribution family and $\mu_i = E(Y_i)$
+  * Non-genetic covariates $\mathbf{X}_i \in \mathbb{R}^q$
+  * Environment factor $E_i$
+  * A gorup of $p$ variants $\mathbf{G}_i = (G_{i1}, \ldots, G_{ip})^T \in \mathbb{R}^p$
+  * A $p$-vector of interaction terms $S_i = (G_{i1}E_i, G_{i2}E_i, \ldots, G_{ip}E_i)$
+- We are interested in testing:
+$$
+H_0: \beta_4 = 0
+$$
