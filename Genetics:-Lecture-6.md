@@ -74,7 +74,7 @@ $$
 - Kang et al. (2010), Nat Genet
 - $\hat{\mathbf{\Psi}}$ was estimated using SNPs across the whole genome:
 $$
-\hat{\phi_{ij}} = \frac{1}{S}\sum_{i=1}^S \frac{(G_i^s - 2 \hat{p_s})(G_j^s - 2\hat{p_s})}{2\hat{p_s}(1-\hat{p_s})}
+\hat{\psi_{ij}} = \frac{1}{S}\sum_{i=1}^S \frac{(G_i^s - 2 \hat{p_s})(G_j^s - 2\hat{p_s})}{2\hat{p_s}(1-\hat{p_s})}
 $$
 where 
   * $S$: number of SNPs used for inference (larger is better)
@@ -89,3 +89,29 @@ $$
   * $H_0: \gamma = 0$
 using a generalized regression with $Var(\mathbf{Y}) = \Sigma$ evaluated at $\hat{\Sigma} = \hat{\sigma_g}^2 \mathbf{\hat{\Psi}} + \hat{\sigma_e}^2 \mathbf{I}$
 - EMMAX computes $\hat{\sigma_g}^2$ and $\hat{\sigma_e}^2$ only once to reduce computational burden.
+
+## GEMMA: Computationally Efficient approach
+- Zhou and Stephens (2012), Nat Genet
+- Very similar to EMMAX:
+$$
+\mathbf{Y} = \mathbf{W\beta + G^s \gamma + g + \epsilon}
+$$
+- An "exact" method that obtains maximum likelihood estimates of variance components, $\hat{\sigma_g}^2$ and $\hat{\sigma_e}^2$ for each SNP $s$ being tested for association.
+ 
+## Other LMM Approaches for Quantitative Traits
+- Zhang at al. (2010), Nat Genet
+- Lippert et al. (2011), Nat Methods
+- Zhou & Stephens (2012), Nat Genet
+- Svishcheva (2012), Nat,Genet
+
+## GMMAT: Logistic Mixed Model for Dichotomous Phenotypes
+$$
+\log\left( \frac{\pi_i}{1-\pi_i}\right) = \mathbf{W \beta + G_s \gamma + g}
+$$
+- Chen et al. (2016), AJHG
+- Logistic regression analysis of a binary trait for GWAS with population structure and relatedness.
+- __Random Effects__
+  * $\mathbf{g} \in \mathbb{R}^n \sim N(\mathbf{0}, \tau_g \mathbf{\Psi})$ is the polygenic effect.
+  * $\tau_g$ is the variance component parameter for polygenic effects.
+- GMMAT tests for the association parameter under the null hypothesis:
+> $H_0: \gamma = 0$
