@@ -33,3 +33,11 @@ $$
 T_{\alpha} = \sum_{j=1}^p (r_{j1} - n_{j1}q)^2 - \sum_{j=1}^p n_{j1}q(1-q)
 $$
   * The test statistic is robust in the presence of opposite association directions.
+- Weighting scheme:
+$$
+T_{\alpha} = \sum_{j=1}^p w_j (r_{j1} - n_{j1}q)^2 - \sum_{j=1}^p w_j n_{j1}q(1-q)
+$$
+- The statistic is used for testing the __overdispersion due to genetic effects__.
+  * Neyman's $C(\alpha)$ test
+- $p$-value is computed using __permutation__ based on __normal approximation__ of the distribution of the statistics.
+  * Does not work well when $p$ is small or moderate.
