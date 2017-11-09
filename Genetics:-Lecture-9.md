@@ -32,3 +32,4 @@ $$
 $$
 T_{\alpha} = \sum_{j=1}^p (r_{j1} - n_{j1}q)^2 - \sum_{j=1}^p n_{j1}q(1-q)
 $$
+  * The test statistic is robust in the presence of opposite association directions.
