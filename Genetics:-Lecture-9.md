@@ -82,3 +82,14 @@ $$
 $$
 g(\mu_i) = \alpha_0 + \mathbf{X_i}^T \alpha + g_{ij}\beta_j
 $$
+
+## SKAT
+- $Q_{SKAT}$ asymptotically follows a __mixture of $\chi^2$-distribution__ under $H_0$:
+$$
+\begin{array}{lcl}
+Q_{SKAT} &=& (\mathbf{y} - \hat{\mu_0})^T \mathbf{K}(\mathbf{y} - \hat{\mu_0}) \\\\
+&=& (\mathbf{y} - \hat{\mu_0})^T \hat{V}^{-1/2} \hat{V}^{1/2}\mathbf{K} \hat{V}^{1/2} \hat{V}^{-1/2}(\mathbf{y} - \hat{\mu_0}) \\\\
+&=& \sum_{j=1}^p \lambda_j [\mathbf{u_j}^T \hat{V}^{-1/2}(\mathbf{y} - \hat{\mu_0})]^2 \\\\
+&\approx& \sum_{j=1}^p \lambda_j \chi^2_{1,j} 
+\end{array}
+$$
