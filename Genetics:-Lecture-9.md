@@ -80,5 +80,5 @@ $$
   * where $U_j = \sum_{i=1}^n (g_{ij} - \mu_{0i})$
   * In fact $U_j$ is the score of SNP-$j$ only model:
 $$
-g(\mu_i) = \alpha_0 + \mathbf{X}_i^T \alpha + g_{ij}\beta_j
+g(\mu_i) = \alpha_0 + \mathbf{X_i}^T \alpha + g_{ij}\beta_j
 $$
