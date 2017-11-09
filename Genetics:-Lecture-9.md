@@ -121,3 +121,12 @@ Q_{SKAT} &=&  (\mathbf{y} - \widehat{\mu_0})^T \mathbf{K}(\mathbf{y} - \widehat{
 \end{array}
 $$
 where $\eta_v$s are asymptotically independent and follows __$N(0,1)$__.
+- When the trait is binary and the sample size is small:
+  * $Var(\eta_v) < 1$;
+  * $\eta_v$s are negatively correlated.
+- Mean and variance of $Q_{SKAT}$:
+
+| | Mean | Variance |
+| --- | --- | --- |
+| Large sample | $\sum \lambda_j$ | $\sum \lambda_j^2$ |
+| Small sample | $\sum \lambda_j$ | $\sum \lambda_j \lambda_k c_{jk}$ |  
