@@ -41,3 +41,18 @@ $$
   * Neyman's $C(\alpha)$ test
 - $p$-value is computed using __permutation__ based on __normal approximation__ of the distribution of the statistics.
   * Does not work well when $p$ is small or moderate.
+- Pros:
+  * Robust in the presence of opposite association directions.
+- Cons:
+  * Permutation is computationally intensive.
+  * Cannot adjust for covariates.
+
+## Sequence Kernel Association Test (SKAT)
+- Wu, et al (2011, 2012), Am. J. Hum. Genet.
+- Recall the original regression model:
+$$
+g(\mu_i) = \alpha_0 + \mathbf{X}_i^T \alpha + \mathbf{G}_i^T \beta 
+$$
+- Variance Component Tests:
+  * Assume $\beta \sim D(0, w_j^2 \tau)$
+  * $H_0: \tau = 0  \Equiv H_0: \beta_1 = \dots = \beta_p = 0$
