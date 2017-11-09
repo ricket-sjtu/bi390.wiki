@@ -1,0 +1,29 @@
+# Lecture 9: Kernel (Variance Component) Tests and Omnibus Tests on Rare Variants
+___
+
+## Kernel (Variance Component) Tests
+- Burden tests are not powerful if _the variants are of different effect directions or many of the variants are of not effects_.
+- Variance components tests, a "similarity" based test, have been proposed to address it. 
+
+## C-alpha Test
+- Neal BM, et al (2011), Plos Genet.
+- __Case-control studies without covariates__.
+- Here is the confusion matrix for a variant:
+
+|  | a | A | Total |
+| --- | --- | --- | --- | --- |
+| Case | $r_{j1}$ | $r_{j2}$ | $r$ |
+| Control | $s_{j1}$ | $s_{j2}$ | $s$ |
+| Total | $n_{j1}$ | $n_{j2}$ | $n$ |
+- Under $H_0$:
+$$
+r_{j1} \sim \text{Binomial}(n_{j1}, q), q = r/n
+$$
+  * For __risk-increasing__ variants:
+$$
+r_{j1} - n_{j1}q > 0
+$$
+  * Fr __risk-decreasing__ variants:
+$$
+r_{j1} - n_{j1}q < 0
+$$
