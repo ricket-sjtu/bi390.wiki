@@ -76,4 +76,9 @@ Q_{SKAT} &=& (\mathbf{y} - \hat{\mu_0})^T \mathbf{GWWG^T} (\mathbf{y} - \hat{\mu
 &=& \sum_{j=1}^p w_j^2 \mathbf{g_j}^T (\mathbf{y}-\hat{\mu_0}) \\\\
 &=& \sum_{j=1}^p w_j^2 U_j^2
 \end{array}
-$$ 
+$$
+  * where $U_j = \sum_{i=1}^n (g_{ij} - \mu_{0i})$
+  * In fact $U_j$ is the score of SNP-$j$ only model:
+$$
+g(\mu_i) = \alpha_0 + \mathbf{X}_i^T \alpha + g_{ij}\beta_j
+$$
