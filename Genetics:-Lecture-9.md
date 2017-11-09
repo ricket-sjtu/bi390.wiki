@@ -55,4 +55,4 @@ g(\mu_i) = \alpha_0 + \mathbf{X}_i^T \alpha + \mathbf{G}_i^T \beta
 $$
 - Variance Component Tests:
   * Assume $\beta \sim D(0, w_j^2 \tau)$
-  * $H_0: \tau = 0  \equiv H_0: \beta_1 = \dots = \beta_p = 0$
+  * $H_0: \tau = 0  \Leftrightarrow H_0: \beta_1 = \dots = \beta_p = 0$
