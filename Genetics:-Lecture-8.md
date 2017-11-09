@@ -177,3 +177,5 @@ $$
 $$
 \text{logit}(P(Y=1)) = \alpha_0 + C_i \beta
 $$
+- Compute $p$-values using permutation.
+- Step-up procedure assign $w_j = 0$ if $g_j$ is unlikely associated with the trait of interest.
