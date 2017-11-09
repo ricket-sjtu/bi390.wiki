@@ -11,7 +11,7 @@ ___
 - Here is the confusion matrix for a variant:
 
 |  | a | A | Total |
-| --- | --- | --- | --- | --- |
+| --- | --- | --- | --- |
 | Case | $r_{j1}$ | $r_{j2}$ | $r$ |
 | Control | $s_{j1}$ | $s_{j2}$ | $s$ |
 | Total | $n_{j1}$ | $n_{j2}$ | $n$ |
