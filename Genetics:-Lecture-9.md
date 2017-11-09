@@ -126,7 +126,19 @@ where $\eta_v$s are asymptotically independent and follows __$N(0,1)$__.
   * $\eta_v$s are negatively correlated.
 - Mean and variance of $Q_{SKAT}$:
 
-| | Mean | Variance |
-| --- | --- | --- |
-| Large sample | $\sum \lambda_j$ | $\sum \lambda_j^2$ |
-| Small sample | $\sum \lambda_j$ | $\sum \lambda_j \lambda_k c_{jk}$ |  
+  | | Mean | Variance |
+  | --- | --- | --- |
+  | Large sample | $\sum \lambda_j$ | $\sum \lambda_j^2$ |
+  | Small sample | $\sum \lambda_j$ | $\sum \lambda_j \lambda_k c_{jk}$ |
+- Adjust the null distribution of $Q_{SKAT}$ using the estimated small sample variance.
+
+## Small sample adjustment
+- Variance adjustment failed to accurately approximate the far tail region.
+- __Kurtosis adjustment__ does:
+  * Estimate the kurtosis of $Q_{SKAT}$ using parametric bootstrap;
+  * $\hat{\gamma}$ (the estimated kurtosis)
+  * Estimated degrees of freedom: $\widehat{df} = 12/\hat{\gamma}$
+  * The distribution under null hypothesis:
+$$
+(Q_{SKAT} - \sum_{j=1}^p \lambda_j^2) \frac{\sqrt{2\widehat{df}}}{\sqrt{\sum \lambda_j \lambda_k c_{jk}}} + \widehat{df} \sim \chi^2_{\widehat{df}}
+$$
