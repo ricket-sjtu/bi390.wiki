@@ -109,3 +109,14 @@ $$
 $$
 P(X < u) = \frac{1}{2} - \frac{1}{\pi} \int_0^{\infty} \frac{lm[e^{-itu}\varphi_x(t)]}{t} dt
 $$
+
+## SKAT: Small sample adjustment
+- Lee, et al. (2012), Am J Hum Genet
+- When the sample size is small and the trait is binary, the asymptotics does not work well.
+- __SKAT statistic__:
+$$
+\begin{array}{lcl}
+Q_{SKAT} &=&  (\mathbf{y} - \widehat{\mu_0})^T \mathbf{K}(\mathbf{y} - \widehat{\mu_0}) \\\\
+ &=& \sum_{v=1}^p \lambda_v \eta_v^2
+$$
+where $\eta_v$s are asymptotically independent and follows __$N(0,1)$__.
