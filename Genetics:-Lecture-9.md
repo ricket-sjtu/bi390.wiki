@@ -54,5 +54,12 @@ $$
 g(\mu_i) = \alpha_0 + \mathbf{X}_i^T \alpha + \mathbf{G}_i^T \beta 
 $$
 - Variance Component Tests:
-  * Assume $\beta \sim D(0, w_j^2 \tau)$
+  * Assume $\beta_j \sim D(0, w_j^2 \tau)$
   * $H_0: \tau = 0  \Leftrightarrow H_0: \beta_1 = \dots = \beta_p = 0$
+- $\beta_j \sim D(0, w_j^2 \tau)$: $\tau=0$ is on the boundary of the hypothesis.
+- Score test statistic for $\tau=0$:
+$$
+Q_{SKAT} = (\mathbf{y} - \hat{\mu_0})^T \mathbf{K} (\mathbf{y} - \hat{\mu_0})
+$$
+where $\mathbf{K} = \mathbf{GWWG^T}$ is the weighted linear kernel:
+  * $\mathbf{W} = \text{diag}(w_1, w_2, \ldots, w_p)$
