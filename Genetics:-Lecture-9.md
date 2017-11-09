@@ -70,9 +70,7 @@ where $\mathbf{K} = \mathbf{GWWG^T}$ is the weighted linear kernel:
   * $Q_{SKAT} = \sum_{j=1}^p (r_{j1} - n_{j1}q)^2$
 - $Q_{SKAT}$ is the weighted sum of the score test statistic for each single variant.
 $$
-\begin{align}
-Q_{SKAT} &=& (\mathbf{y} - \hat{\mu_0})^T \mathbf{GWWG^T} (\mathbf{y} - \hat{\mu_0})\\\\
-&=& \sum_{j=1}^p w_j^2 \mathbf{g}_j^T (\mathbf{y}-\hat{\mu_0}) \\\\
-&=& \sum_{j=1}^p w_j^2 U_j^2
-\end{align}
+Q_{SKAT} = (\mathbf{y} - \hat{\mu_0})^T \mathbf{GWWG^T} (\mathbf{y} - \hat{\mu_0})\\\\
+= \sum_{j=1}^p w_j^2 \mathbf{g}_j^T (\mathbf{y}-\hat{\mu_0}) \\\\
+= \sum_{j=1}^p w_j^2 U_j^2
 $$ 
