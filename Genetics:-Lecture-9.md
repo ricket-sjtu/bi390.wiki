@@ -93,3 +93,4 @@ Q_{SKAT} &=& (\mathbf{y} - \hat{\mu_0})^T \mathbf{K}(\mathbf{y} - \hat{\mu_0}) \
 &\approx& \sum_{j=1}^p \lambda_j \chi^2_{1,j} 
 \end{array}
 $$
+where $\lambda_j$ and $\mathbf{u_j}$ are __eigenvalue and eigenvector__ of $\mathbf{P^{1/2}KP^{1/2}}$, and $\mathbf{P} = \mathbf{\hat{V}^{-1} - \hat{V}^{-1} \tilde{X}(\tilde{X}^T \hat{V}^{-1} \tilde{X})^{-1} \tilde{X}^T \hat{V}^{-1}}$
