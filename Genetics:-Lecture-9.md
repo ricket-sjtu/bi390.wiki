@@ -142,3 +142,103 @@ where $\eta_v$s are asymptotically independent and follows __$N(0,1)$__.
 $$
 (Q_{SKAT} - \sum_{j=1}^p \lambda_j^2) \frac{\sqrt{2\widehat{df}}}{\sqrt{\sum \lambda_j \lambda_k c_{jk}}} + \widehat{df} \sim \chi^2_{\widehat{df}}
 $$
+
+## General SKAT
+$$
+g(\mu_i) = \alpha_0 + \mathbf{X}_i \alpha + h_i
+$$
+where $h_i \sim GP(\mathbf{0}, \tau K)$.
+- Kernel function $K(G_i, G_j)$ measures genetic similarity between two subjects.
+- Examples:
+  * Linear kernel indicates linear effects:
+$$
+K(Z_i, Z_j) = w_1^2 Z_{i1}Z_{j1} + \ldots + w_p^2 Z_{ip} Z_{jp}
+$$
+  * IBS kernel (Epistatic effect: SNP-SNP interaction):
+$$
+K(Z_i, Z_j) = \frac{\sum_{k=1}^p w_k^2 IBS(Z_{ik}, Z_{jk})}{2p}
+$$
+
+
+## Omnibus Tests
+- Questions:
+  * Which groups of variants test? i.e., what is the threshold for "rare"?
+  * Which type of test should I use? Variance component or burden?
+- Truth is unknown: it depends on the situation.
+- Omnibus tests: work well across situations.
+
+## Variance Threshold (VT) test
+- Price AL, Kryukov GV, et al. (2010) Am J Hum Genet
+- Use a fixed threshold for rare variant: .01, .05, .01?
+- Choosing an appropriate threshold can have a huge impact on the power: prefer to restrict analysis to the meaningful variants.
+- Find the __optimal threshold__ to increase the power:
+  * Weight:
+$$
+w_j(t) = \begin{cases}
+1 & MAF_j \le t \\\\
+0 & \mbox{otherwise}
+\end{cases}
+$$
+  * $C_i(t) = \sum w_j(t) g_{ij}$
+  * Test statistic:
+$$
+Z_{max} = max_t Z(t)
+$$
+where $Z(t)$ is the $Z$-value of $C_i(t)$.
+  * Price et al. propose to use permutation to compute the $p$-value.
+  * Lin and Tang (2011) calculated the $p$-value through numerical integration using normal approximation.
+- Pros:
+  * More robust than using a fixed threshold.
+  * Provide information on the MAF ranges of the causal variants.
+- Cons:
+  * Lose power if there are opposite association directions.
+
+## SKAT versus Collapsing
+- Collapsing tests are more powerful when a large proportion of the variants are causal and effects are in the same direction.
+- SKAT is more powerful when a small proportion of the variants are causal and effects have mixed directions.
+- Both scenarios can happen when scanning the genome.
+- Best test to use depends on the underlying biology
+  * Difficult to choose which test to use in practice.
+
+- A unified approach is required to work well under both situations.
+  * __Omnibus tests__
+
+## Combine $p$-values of Burden and SKAT
+- DerKach A et al. (2013), Geneti Epi
+- __Fisher method__:
+$$
+Q_{Fisher} = -2\log(P_{burden}) - 2\log(P_{SKAT})
+$$
+  * $Q_{Fisher} \sim \chi^2_{df=4}$ when the two $p$-values are independent.
+  * Since they are not independent, $p$-value is calculated through resampling.
+  * __Mist (Sun et al, 2013) modifies the SKAT statistic to make them independent.
+
+## Combine test statistics: Unified test statistic
+- Lee et al. (2012). Biostatistics
+- Combine test of burden and SKAT:
+$$
+Q_{\rho} = (1 - \rho)Q_{SKAT} + \rho Q_{burden}
+$$
+  * $\rho=0$: SKAT tests
+  * $\rho=1$: Burden test
+
+## Unified test statistic: Derivation
+- Model:
+$$
+g(\mu_i) = \mathbf{X_i \alpha + G_i \beta}
+$$
+where $\beta_j/w_j$ follows an arbitrary distribution with mean 0 and variance $\tau$; and the correlation between $\beta_j$s is $\rho$.
+- Special cases:
+  * SKAT: $\rho = 0$
+  * Burden: $\rho = 1$
+  * Combined: $0 < \rho < 1$
+- $Q_p$ is the test statistic for SKAT with $corr(\beta) = R(\rho)$
+  * $R(\rho) = (1-\rho)\mathbf{I} + \rho \mathbf{1} \mathbf{1}^T$
+  * $K(\rho) = \mathbf{GWR(\rho)WG^T}$
+  $$
+\begin{array}{lcl}
+Q_p &=& (\mathbf{y} - \hat{\mu})^T K(\rho) (\mathbf{y} - \hat{\mu}) \\\\
+&=& (1-\rho)Q_{SKAT} + \rho Q_{burden}
+\end{array}
+  $$
+- 
