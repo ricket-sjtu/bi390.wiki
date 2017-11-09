@@ -147,3 +147,33 @@ $$
   * Number of the variants of no effect
   * Direction of the effects
 - Very powerful if most of the variants have effects of same direction.
+- Combining multiple variants can greatly increase the power of test on a single variant, respectively.
+
+
+## Burden tests: Mixed effect directions
+- If the effects are of different directions, then the test would lose power.
+- But how can we do? Several different approaches have been developed to estimate the effect directions and incorporate them into the burden test:
+  * Adaptive Sum Test
+  * Estimated regression coefficient (EREC) test
+
+## Burden test: Adaptive sum test
+- Han F. and Pan W. (2010), Hum. Hered.
+- Fit individual SNP models:
+$$
+\text{logit}(P(Y=1)) = \alpha_0 + g_j \beta_j
+$$
+  * then we can set the weights according to the model above:
+$$
+w_j = \begin{cases}
+-1 & \hat{\beta}_j < 0 \mbox{ and } p < .05 \\\\
+1 & \mbox{otherwise}
+\end{cases}
+$$
+- And compute $C_i$:
+$$
+C_i = \sum_{j=1}^p w_j g_{ij}
+$$
+- Apply it to the final model:
+$$
+\text{logit}(P(Y=1)) = \alpha_0 + C_i \beta
+$$
