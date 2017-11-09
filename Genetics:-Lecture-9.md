@@ -15,6 +15,7 @@ ___
 | Case | $r_{j1}$ | $r_{j2}$ | $r$ |
 | Control | $s_{j1}$ | $s_{j2}$ | $s$ |
 | Total | $n_{j1}$ | $n_{j2}$ | $n$ |
+
 - Under $H_0$:
 $$
 r_{j1} \sim \text{Binomial}(n_{j1}, q), q = r/n
@@ -26,4 +27,8 @@ $$
   * Fr __risk-decreasing__ variants:
 $$
 r_{j1} - n_{j1}q < 0
+$$
+- Test statistic:
+$$
+T_{\alpha} = \sum_{j=1}^p (r_{j1} - n_{j1}q)^2 - \sum_{j=1}^p n_{j1}q(1-q)
 $$
