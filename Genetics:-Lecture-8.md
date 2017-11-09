@@ -179,3 +179,22 @@ $$
 $$
 - Compute $p$-values using permutation.
 - Step-up procedure assign $w_j = 0$ if $g_j$ is unlikely associated with the trait of interest.
+- Pros:
+  * of __robust power__.
+- Cons:
+  * $p$-value is computed through permutation or bootstrapping, which is computationally intensive.
+
+
+
+## Burden tests: Estimating REgression Coefficient (EREC) approach
+- MOTIVATION: __True $\beta_j$ is the optimal weight__.
+- IDEA:
+  * Estimate $\hat{\beta}_j$ by fitting regression model on each individual SNP;
+  * Use $w_j = \hat{\beta}_j + \delta$ when the sample size is small ($n < 2000$);
+  * Calculate $C_i = \sum_{j=1}^p w_j g_{ij}$;
+  * Compute statistic: $T_{EREC} = \sum_{i=1}^n C_i (y_i - \hat{\mu_{0,i}})$
+  * Use __score test statistic__ and __parametric bootstrap__ to estimate the $p$-value.
+- Cons:
+  * Regression on individual SNP is difficult for very rare variants.
+  * The constant $\delta$ is arbitrary.
+ 
