@@ -118,5 +118,6 @@ $$
 \begin{array}{lcl}
 Q_{SKAT} &=&  (\mathbf{y} - \widehat{\mu_0})^T \mathbf{K}(\mathbf{y} - \widehat{\mu_0}) \\\\
  &=& \sum_{v=1}^p \lambda_v \eta_v^2
+\end{array}
 $$
 where $\eta_v$s are asymptotically independent and follows __$N(0,1)$__.
