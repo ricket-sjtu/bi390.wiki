@@ -1,4 +1,11 @@
 # Statistical Genetics: Outline
-- Lecture 1: Introduction to Case-control studies
-- Lecture 2: QTL Analysis
-- 
+- <a href="https://github.com/ricket-sjtu/bi390/wiki/Genetics:-Lecture-1">Lecture 1: Introduction to Case-control studies</a>
+- <a href="https://github.com/ricket-sjtu/bi390/wiki/Genetics:-Lecture-2">Lecture 2: QTL Analysis</a>
+- <a href="https://github.com/ricket-sjtu/bi390/wiki/Genetics:-Lecture-3">Lecture 3: </a>
+- <a href="https://github.com/ricket-sjtu/bi390/wiki/Genetics:-Lecture-4">Lecture 4: </a>
+- <a href="https://github.com/ricket-sjtu/bi390/wiki/Genetics:-Lecture-5">Lecture 5: </a>
+- <a href="https://github.com/ricket-sjtu/bi390/wiki/Genetics:-Lecture-6">Lecture 6: </a>
+- <a href="https://github.com/ricket-sjtu/bi390/wiki/Genetics:-Lecture-7">Lecture 7: </a>
+- <a href="https://github.com/ricket-sjtu/bi390/wiki/Genetics:-Lecture-8">Lecture 8: </a>
+- <a href="https://github.com/ricket-sjtu/bi390/wiki/Genetics:-Lecture-9">Lecture 9: </a>
+- <a href="https://github.com/ricket-sjtu/bi390/wiki/Genetics:-Lecture-10">Lecture 10: </a>
