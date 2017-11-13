@@ -5,7 +5,7 @@
 - <a href="https://github.com/ricket-sjtu/bi390/wiki/Genetics:-Lecture-4">Lecture 4: Gene/Pahtway Analysis</a>
 - <a href="https://github.com/ricket-sjtu/bi390/wiki/Genetics:-Lecture-5">Lecture 5: Population Structure</a>
 - <a href="https://github.com/ricket-sjtu/bi390/wiki/Genetics:-Lecture-6">Lecture 6: GWAS with Population Structure</a>
-- <a href="https://github.com/ricket-sjtu/bi390/wiki/Genetics:-Lecture-7">Lecture 7: </a>
-- <a href="https://github.com/ricket-sjtu/bi390/wiki/Genetics:-Lecture-8">Lecture 8: </a>
-- <a href="https://github.com/ricket-sjtu/bi390/wiki/Genetics:-Lecture-9">Lecture 9: </a>
-- <a href="https://github.com/ricket-sjtu/bi390/wiki/Genetics:-Lecture-10">Lecture 10: </a>
+- <a href="https://github.com/ricket-sjtu/bi390/wiki/Genetics:-Lecture-7">Lecture 7: Interaction Analysis</a>
+- <a href="https://github.com/ricket-sjtu/bi390/wiki/Genetics:-Lecture-8">Lecture 8: Rare Variants - Collapsing Analysis</a>
+- <a href="https://github.com/ricket-sjtu/bi390/wiki/Genetics:-Lecture-9">Lecture 9: Rare Variants - Kernel Analysis (SKAT)</a>
+- <a href="https://github.com/ricket-sjtu/bi390/wiki/Genetics:-Lecture-10">Lecture 10: Power/Sample size Issues</a>
